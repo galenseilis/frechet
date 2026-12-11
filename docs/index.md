@@ -95,4 +95,4 @@ has one job and one audience.
 
 ## License
 
-Fréchet is released under the [MIT License](https://github.com/galenseilis/frechet/blob/main/LICENSE).
+Fréchet is released under the [GNU General Public License v3.0](https://github.com/galenseilis/frechet/blob/main/LICENSE).
