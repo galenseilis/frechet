@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "frechet"
 version = "0.0.1"
 authors = [
-  { name="Galen Seilis", email="galen.seilis@seilis.ca" },
+  { name="Galen Seilis" },
 ]
 description = "A package for computing Frechet bounds."
 readme = "README.md"
