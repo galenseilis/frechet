@@ -101,6 +101,11 @@ class ConditionalTests(unittest.TestCase):
         with self.assertRaises(ZeroDivisionError):
             conditional([0.1], [0.1, 0.2])
 
+    def test_zero_upper_denominator_raises(self):
+        # union([0.0, 0.0]) has upper bound 0, so conditional is undefined.
+        with self.assertRaises(ZeroDivisionError):
+            conditional([0.5], [0.0, 0.0], rop='union')
+
 
 class JaccardIndexTests(unittest.TestCase):
     def test_two_events(self):
@@ -117,6 +122,16 @@ class JaccardIndexTests(unittest.TestCase):
     def test_lower_not_greater_than_upper(self):
         lower, upper = jaccard_index([0.2, 0.9, 0.4])
         self.assertLessEqual(lower, upper)
+
+    def test_zero_union_raises(self):
+        # jaccard_index([0, 0]) is 0/0: undefined.
+        with self.assertRaises(ZeroDivisionError):
+            jaccard_index([0.0, 0.0])
+
+    def test_zero_union_single_event_raises(self):
+        # A single impossible event gives 0/0 for the Jaccard index.
+        with self.assertRaises(ZeroDivisionError):
+            jaccard_index([0.0])
 
 
 class IndependenceGapTests(unittest.TestCase):

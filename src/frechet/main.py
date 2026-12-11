@@ -69,6 +69,8 @@ def conditional(
 
     Raises:
         NotImplementedError: If ``lop`` or ``rop`` is not a supported operator.
+        ZeroDivisionError: If a denominator bound is zero, making the bound
+            undefined.
     '''
     if lop == 'intersection':
         left_lower, left_upper = intersection(lprobs)
@@ -83,6 +85,15 @@ def conditional(
         right_lower, right_upper = union(rprobs)
     else:
         raise NotImplementedError(f'Operator {rop} not implemented.')
+
+    if right_upper == 0:
+        raise ZeroDivisionError(
+            'Conditional lower bound is undefined: denominator upper bound is zero.'
+        )
+    if right_lower == 0:
+        raise ZeroDivisionError(
+            'Conditional upper bound is undefined: denominator lower bound is zero.'
+        )
 
     lower = left_lower / right_upper
     upper = left_upper / right_lower
@@ -102,10 +113,22 @@ def jaccard_index(probs: Iterable[float]) -> Tuple[float, float]:
     Returns:
         The lower and upper bounds on the Jaccard index as a ``(lower, upper)``
         tuple.
+
+    Raises:
+        ZeroDivisionError: If a union bound is zero, making the bound
+            undefined.
     '''
     probs = list(probs)
     intersection_lower, intersection_upper = intersection(probs)
     union_lower, union_upper = union(probs)
+    if union_upper == 0:
+        raise ZeroDivisionError(
+            'Jaccard index is undefined: union upper bound is zero.'
+        )
+    if union_lower == 0:
+        raise ZeroDivisionError(
+            'Jaccard index upper bound is undefined: union lower bound is zero.'
+        )
     return intersection_lower / union_upper, intersection_upper / union_lower
 
 
